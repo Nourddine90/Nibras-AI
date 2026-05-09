@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العقل الذكي - Nourddine Abatal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+  
+  :root {
+    --bg: #0a0e27;
+    --card: #151a35;
+    --gold: #d4af37;
+    --cyan: #00d9ff;
+    --text: #e0e0e0;
+    --muted: #8892b0;
+  }
+  
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  
+  /* Sci-fi background effect */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(0,217,255,0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(212,175,55,0.1) 0%, transparent 50%);
+    z-index: -1;
+  }
+  
+  /* Watermark */
+  .watermark {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 4rem;
+    font-weight: 700;
+    color: rgba(212,175,55,0.05);
+    pointer-events: none;
+    z-index: 0;
+    white-space: nowrap;
+  }
+  
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  header {
+    text-align: center;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(0,217,255,0.3);
+    padding-bottom: 2rem;
+  }
+  
+  h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(90deg, var(--gold), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+  
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+  
+  .section {
+    background: var(--card);
+    border: 1px solid rgba(0,217,255,0.2);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+  }
+  
+  h2 {
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+  }
+  
+  .rule {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-right: 3px solid var(--gold);
+    background: rgba(212,175,55,0.05);
+    border-radius: 8px;
+  }
+  
+  .rule.fixed {
+    border-right-color: var(--gold);
+    background: rgba(212,175,55,0.1);
+  }
+  
+  .rule.changeable {
+    border-right-color: var(--cyan);
+    background: rgba(0,217,255,0.05);
+  }
+  
+  .rule-number {
+    color: var(--gold);
+    font-weight: 700;
+    margin-left: 0.5rem;
+  }
+  
+  /* AI Chat */
+  .chat-box {
+    height: 300px;
+    overflow-y: auto;
+    background: rgba(0,0,0,0.3);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .message {
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+    border-radius: 12px;
+  }
+  
+  .message.ai {
+    background: rgba(0,217,255,0.1);
+    border-right: 2px solid var(--cyan);
+  }
+  
+  .message.user {
+    background: rgba(212,175,55,0.1);
+    border-right: 2px solid var(--gold);
+    text-align: left;
+  }
+  
+  input, button {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(0,217,255,0.3);
+    background: rgba(0,0,0,0.3);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+  }
+  
+  button {
+    background: linear-gradient(90deg, var(--gold), var(--cyan));
+    color: var(--bg);
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    margin-top: 1rem;
+    transition: transform 0.2s;
+  }
+  
+  button:hover {
+    transform: translateY(-2px);
+  }
+  
+  .paypal-section {
+    text-align: center;
+    border: 1px solid var(--gold);
+  }
+  
+  .price {
+    font-size: 2rem;
+    color: var(--gold);
+    margin: 1rem 0;
+  }
+  
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+  <div class="watermark">Nourddine Abatal</div>
+  
+  <div class="container">
+    <header>
+      <h1>العقل الذكي المتطور</h1>
+      <p class="subtitle">قواعد ثابتة لحياة متوازنة - تطبيق يخدم الإنسانية</p>
+    </header>
+    
+    <!-- Fixed Rules Section -->
+    <div class="section">
+      <h2>⚖️ القواعد الثابتة - لا تتغير</h2>
+      <div id="fixed-rules">
+        <div class="rule fixed">
+          <span class="rule-number">1.</span>
+          الصدق مع النفس والآخرين هو أساس الثقة
+        </div>
+        <div class="rule fixed">
+          <span class="rule-number">2.</span>
+          احترام الوقت هو احترام للحياة
+        </div>
+        <div class="rule fixed">
+          <span class="rule-number">3.</span>
+          العلم والتعلم المستمر يبنيان المستقبل
+        </div>
+      </div>
+    </div>
+    
+    <!-- Changeable Rules Section -->
+    <div class="section">
+      <h2>🔄 قواعد قابلة للتطور</h2>
+      <div id="changeable-rules"></div>
+      <input type="text" id="new-rule" placeholder="أضف قاعدة جديدة...">
+      <button onclick="addRule()">إضافة قاعدة</button>
+    </div>
+    
+    <!-- AI Assistant -->
+    <div class="section">
+      <h2>🤖 المساعد الذكي</h2>
+      <div class="chat-box" id="chat-box">
+        <div class="message ai">
+          أهلاً بك! أنا مساعدك الذكي. اسألني عن أي قاعدة أو كيف تطبقها في حياتك.
+        </div>
+      </div>
+      <input type="text" id="user-input" placeholder="اكتب سؤالك هنا..." onkeypress="if(event.key==='Enter') sendMessage()">
+      <button onclick="sendMessage()">إرسال</button>
+    </div>
+    
+    <!-- Subscription -->
+    <div class="section paypal-section">
+      <h2>💎 اشتراك بريميوم</h2>
+      <p>افتح كل الميزات المتقدمة والمساعد الذكي المطور</p>
+      <div class="price">49 درهم / شهر</div>
+      
+      <!-- استبدل هذا الكود بزر PayPal الرسمي من حسابك -->
+      <button onclick="alert('سيتم ربطك بـ PayPal للدفع الآمن')">اشترك الآن عبر PayPal</button>
+      <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--muted);">
+        الدفع آمن 100% عبر PayPal
+      </p>
+    </div>
+    
+    <footer>
+      © 2026 Nourddine Abatal. جميع الحقوق محفوظة. تطبيق يخدم الإنسانية.
+    </footer>
+  </div>
+
+<script>
+  // Load changeable rules from localStorage
+  let rules = JSON.parse(localStorage.getItem('rules') || '[]');
+  renderRules();
+  
+  function renderRules() {
+    const container = document.getElementById('changeable-rules');
+    container.innerHTML = '';
+    rules.forEach((rule, i) => {
+      container.innerHTML += `
+        <div class="rule changeable">
+          <span class="rule-number">${i+1}.</span>
+          ${rule}
+        </div>
+      `;
+    });
+  }
+  
+  function addRule() {
+    const input = document.getElementById('new-rule');
+    if(input.value.trim()) {
+      rules.push(input.value.trim());
+      localStorage.setItem('rules', JSON.stringify(rules));
+      renderRules();
+      input.value = '';
+    }
+  }
+  
+  // Simple AI Assistant - Mock
+  function sendMessage() {
+    const input = document.getElementById('user-input');
+    const chatBox = document.getElementById('chat-box');
+    const msg = input.value.trim();
+    if(!msg) return;
+    
+    chatBox.innerHTML += `<div class="message user">${msg}</div>`;
+    
+    // Mock AI response - اربطها بـ API لاحقاً
+    setTimeout(() => {
+      const responses = [
+        "هذه القاعدة مهمة لأنها تبني الثقة على المدى الطويل.",
+        "يمكنك تطبيقها يومياً عبر تخصيص 30 دقيقة للتعلم.",
+        "الاستمرارية أهم من الكمال. ابدأ بخطوة صغيرة اليوم."
+      ];
+      const reply = responses[Math.floor(Math.random() * responses.length)];
+      chatBox.innerHTML += `<div class="message ai">${reply}</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }, 800);
+    
+    input.value = '';
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+</script>
+</body>
+</html>
